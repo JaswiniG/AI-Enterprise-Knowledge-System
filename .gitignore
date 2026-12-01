@@ -1,0 +1,39 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.venv.zip
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Generated databases and embeddings
+vector_db/
+embeddings/
+
+# Uploaded enterprise documents and datasets
+uploaded_documents/
+data/
+
+# Temporary files
+temp/
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Enterprise AI Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="login.css">
+
+<style>
+/* Face Recognition */
+
+.face-section {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+}
+
+.face-title {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 220px;
+    margin: auto;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #0b1220;
+    border: 2px solid rgba(96,165,250,.5);
+    display: none;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.face-overlay {
+    position: absolute;
+    inset: 25px 55px;
+    border: 2px dashed #60a5fa;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.scan-line {
+    position: absolute;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: #60a5fa;
+    box-shadow: 0 0 10px #60a5fa;
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: 15%;
+    }
+    50% {
+        top: 80%;
+    }
+    100% {
+        top: 15%;
+    }
+}
+
+.face-status {
+    margin: 10px 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.face-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.face-button:hover {
+    opacity: .9;
+}
+
+.face-login-success {
+    color: #4ade80;
+}
+
+.face-login-error {
+    color: #f87171;
+}
+
+#faceCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+
+        <div class="logo">
+            <i class="fas fa-book-open-reader"></i>
+        </div>
+
+        <h1>Enterprise AI</h1>
+
+        <p class="subtitle">
+            AI-Powered Enterprise Knowledge & Intelligent Workflow Management System
+        </p>
+
+        <div class="divider">
+            <span>Sign in to your account</span>
+        </div>
+
+        <!-- USERNAME -->
+        <div class="input-box">
+            <i class="fa-regular fa-user"></i>
+
+            <input
+                id="username"
+                type="text"
+                placeholder="Username"
+                autocomplete="username">
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password">
+
+            <i
+                class="fa-regular fa-eye"
+                onclick="showPassword()"
+                style="cursor:pointer">
+            </i>
+        </div>
+
+        <div id="error" class="error"></div>
+
+        <!-- OPTIONS -->
+        <div class="options">
+
+            <label>
+                <input id="remember" type="checkbox">
+                Remember Me
+            </label>
+
+            <a href="#"
+               onclick="forgotPassword();return false">
+                Forgot Password?
+            </a>
+
+        </div>
+
+        <!-- NORMAL LOGIN -->
+        <button onclick="login()">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            Login
+        </button>
+
+
+        <!-- FACE LOGIN -->
+        <div class="face-section">
+
+            <div class="face-title">
+                <i class="fa-solid fa-face-smile"></i>
+                Or login using Face Recognition
+            </div>
+
+            <button
+                class="face-button"
+                id="startFaceButton"
+                onclick="startFaceRecognition()">
+
+                <i class="fa-solid fa-camera"></i>
+                Start Face Recognition
+
+            </button>
+
+            <div class="camera-box" id="cameraBox">
+
+                <video
+                    id="video"
+                    autoplay
+                    muted
+                    playsinline>
+                </video>
+
+                <canvas id="faceCanvas"></canvas>
+
+                <div class="face-overlay"></div>
+
+                <div class="scan-line"></div>
+
+            </div>
+
+            <div
+                id="faceStatus"
+                class="face-status">
+
+                Camera not started
+
+            </div>
+
+        </div>
+
+
+        <!-- SSO -->
+        <div class="divider">
+            <span>or continue with</span>
+        </div>
+
+        <button
+            class="sso"
+            onclick="ssoLogin()">
+
+            <i class="fa-solid fa-building"></i>
+            Login with SSO
+
+        </button>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+
+        <h2>
+            Intelligent Knowledge.<br>
+            Smarter Workflows.<br>
+            <span>Stronger Enterprise.</span>
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Empower your organization with AI-driven knowledge discovery,
+            intelligent workflows, secure document management, and
+            real-time collaboration—all in one enterprise platform.
+        </p>
+
+        <div style="
+            margin:25px 0;
+            font-size:80px;
+            color:#60a5fa">
+
+            <i class="fa-solid fa-brain"></i>
+
+        </div>
+
+        <div class="features">
+
+            <div>
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>Secure</h4>
+                <p>Enterprise-grade Security</p>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-brain"></i>
+                <h4>Intelligent</h4>
+                <p>AI-powered Automation</p>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-users"></i>
+                <h4>Collaborative</h4>
+                <p>Real-time Productivity</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    © 2026 Enterprise AI. All Rights Reserved.
+</footer>
+
+
+<!-- FACE-API.JS -->
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+<script src="login.js"></script>
+
+</body>
+</html>

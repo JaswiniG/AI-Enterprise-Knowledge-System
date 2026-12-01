@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Enterprise AI Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-brain"></i>
+        Enterprise AI
+    </div>
+
+    <ul class="menu">
+
+        <li onclick="newChat(this)" class="active">
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+        </li>
+
+        <li onclick="showPage('dashboard',this)">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </li>
+
+        <li onclick="showPage('chat',this)">
+            <i class="fa-solid fa-comments"></i>
+            Chat
+        </li>
+
+        <li onclick="showPage('history',this)">
+            <i class="fa-solid fa-clock"></i>
+            Chat History
+        </li>
+
+        <li onclick="showPage('documents',this)">
+            <i class="fa-solid fa-file"></i>
+            Documents
+        </li>
+
+        <li onclick="showPage('admin',this)">
+            <i class="fa-solid fa-user-shield"></i>
+            Admin Details
+        </li>
+
+        <li onclick="showPage('settings',this)">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </li>
+
+        <li onclick="showPage('logout',this)">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ================= CONTENT ================= -->
+
+<div class="content">
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h2>Enterprise AI Knowledge Management System</h2>
+
+    <div class="user-area">
+
+        <button class="user-button" onclick="toggleUserMenu()">
+
+            <i class="fa-solid fa-user-circle"></i>
+
+            <span id="headerUser">Admin</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <!-- MULTIPLE ACCOUNT MENU -->
+
+        <div class="user-menu" id="userMenu">
+
+            <div class="account-title">
+                <i class="fa-solid fa-users"></i>
+                Accounts
+            </div>
+
+            <div id="accountList"></div>
+
+            <div class="menu-divider"></div>
+
+            <button onclick="addAccount()">
+                <i class="fa-solid fa-user-plus"></i>
+                Add Another ID
+            </button>
+
+            <button onclick="logoutCurrent()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout Current ID
+            </button>
+
+            <button class="logout-all" onclick="logoutAll()">
+                <i class="fa-solid fa-power-off"></i>
+                Logout All IDs
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHAT ================= -->
+
+<div id="chat" class="page active">
+
+    <h2>AI Chat Assistant</h2>
+
+    <div class="chat-box">
+
+        <div class="chat-header">
+
+            <div>
+                <i class="fa-solid fa-brain"></i>
+                Enterprise AI Assistant
+            </div>
+
+            <span class="online">
+                <i class="fa-solid fa-circle"></i>
+                Online
+            </span>
+
+        </div>
+
+
+        <div class="chat-body" id="chatBody">
+
+            <!-- Initial Greeting Bubble -->
+            <div class="message ai">
+                <div class="avatar">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="bubble">
+                    👋 New conversation started.
+                    <br>
+                    How can I help you today?
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CHAT INPUT -->
+
+        <div class="chat-input">
+
+            <button
+                class="mic-btn"
+                id="micButton"
+                onclick="startVoiceInput()"
+                title="Voice input">
+
+                <i class="fa-solid fa-microphone"></i>
+
+            </button>
+
+
+            <input
+                id="message"
+                type="text"
+                placeholder="Message Enterprise AI..."
+                autocomplete="off">
+
+
+            <button
+                class="send-btn"
+                title="Send">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+
+        <div id="voiceStatus" class="voice-status"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<div id="dashboard" class="page">
+
+    <h2>Dashboard</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <i class="fa-solid fa-file"></i>
+
+            <h2 id="documentCount">124</h2>
+
+            <p>Total Documents</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-question"></i>
+
+            <h2 id="questionCount">842</h2>
+
+            <p>Questions Asked</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h2 id="roleCard">Admin</h2>
+
+            <p>User Role</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h2 id="lastLoginCard">Today</h2>
+
+            <p>Last Login</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="card login-info">
+
+        <h3>
+            <i class="fa-solid fa-clock"></i>
+            Today's Login Time
+        </h3>
+
+        <p id="loginTimeText">
+            Loading...
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HISTORY ================= -->
+
+<div id="history" class="page">
+
+    <h2>Chat History</h2>
+
+    <div class="card" id="historyList">
+
+        <div class="file">
+            <i class="fa-solid fa-message"></i>
+            Semantic Similarity Explanation
+        </div>
+
+        <div class="file">
+            <i class="fa-solid fa-message"></i>
+            Machine Learning Questions
+        </div>
+
+        <div class="file">
+            <i class="fa-solid fa-message"></i>
+            NLP Project Discussion
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= DOCUMENTS ================= -->
+
+<div id="documents" class="page">
+
+    <h2>Documents</h2>
+
+    <div class="card">
+
+        <div class="upload-box" onclick="document.getElementById('docInput').click();" style="cursor: pointer; position: relative;">
+    <i class="fa-solid fa-cloud-arrow-up fa-2x"></i>
+    <p>Upload enterprise documents</p>
+    <input
+        type="file"
+        id="docInput"
+        multiple
+        style="display: none;"
+        onchange="uploadDocs()">
+</div>
+
+
+        <div id="fileList">
+
+            <div class="file">
+
+                📄 NLP_Project.pdf
+
+                <button
+                    class="small-btn"
+                    onclick="protectDocument()">
+
+                    <i class="fa-solid fa-lock"></i>
+                    Password
+
+                </button>
+
+            </div>
+
+
+            <div class="file">
+
+                📄 AI_Report.docx
+
+                <button
+                    class="small-btn"
+                    onclick="protectDocument()">
+
+                    <i class="fa-solid fa-lock"></i>
+                    Password
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ADMIN ================= -->
+
+<div id="admin" class="page">
+
+    <h2>Admin Details</h2>
+
+    <div class="card">
+
+        <h3>
+            <i class="fa-solid fa-user-shield"></i>
+            Account Information
+        </h3>
+
+        <table>
+
+            <tr>
+                <th>Username</th>
+                <td id="adminName">Admin</td>
+            </tr>
+
+            <tr>
+                <th>Role</th>
+                <td id="adminRole">Administrator</td>
+            </tr>
+
+            <tr>
+                <th>Access</th>
+                <td>
+                    Documents, Users, Settings, Chat
+                </td>
+            </tr>
+
+            <tr>
+                <th>Today's Login</th>
+                <td id="adminLogin">-</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SETTINGS ================= -->
+
+<div id="settings" class="page">
+
+    <h2>Settings</h2>
+
+    <div class="card">
+
+        <label>Username</label>
+
+        <input id="settingsUser">
+
+        <br><br>
+
+
+        <label>Language</label>
+
+        <select id="language">
+
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Marathi</option>
+
+        </select>
+
+        <br><br>
+
+
+        <label>Theme</label>
+
+        <select
+            id="theme"
+            onchange="changeTheme()">
+
+            <option>Light</option>
+            <option>Dark</option>
+
+        </select>
+
+        <br><br>
+
+
+        <button onclick="saveSettings()">
+            Save Settings
+        </button>
+
+        <div
+            id="saveStatus"
+            class="status">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LOGOUT ================= -->
+
+<div id="logout" class="page">
+
+    <div class="card logout-card">
+
+        <i class="fa-solid fa-right-from-bracket logout-icon"></i>
+
+        <h2>Logout</h2>
+
+        <p>
+            Are you sure you want to logout?
+        </p>
+
+        <br>
+
+        <button
+            class="danger"
+            onclick="logoutCurrent()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout Current ID
+
+        </button>
+
+        <button
+            class="danger secondary-danger"
+            onclick="logoutAll()">
+
+            <i class="fa-solid fa-power-off"></i>
+            Logout All IDs
+
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+</div>
+
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
